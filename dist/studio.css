@@ -59,3 +59,19 @@ form button{justify-self:start;margin:7px 0 0}
 @media(max-width:770px){.wrap{width:calc(100% - 36px)}.mast{align-items:flex-start;flex-direction:column}.mast nav{gap:10px 15px}.mast nav .pill{padding:7px 13px}.hero-layout{grid-template-columns:1fr;min-height:0}.hero-copy{padding-block:24px 32px}.hero-art{min-height:0;aspect-ratio:1.55;width:min(100%,440px);justify-self:center}.monogram{width:46%}.arch{width:78%;height:82%;right:0}.section{padding-block:49px}.work,.service-layout,.about,.contact-layout{grid-template-columns:1fr;gap:22px}.work-art{min-height:230px}.about img{justify-self:start;width:95px}.bottom a:last-child{font-size:.875rem}}
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:enter .55s ease-out both}.hero-art{animation:enter .75s ease-out both}@keyframes enter{from{opacity:.3;translate:0 13px}to{opacity:1;translate:0 0}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art{--shift:0px!important}}
+
+#rotulos{scroll-margin-top:24px}
+.pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.pack-grid a{overflow:hidden;border-radius:9px;cursor:zoom-in;background:#262623}
+.pack-grid img{width:100%;aspect-ratio:2/3;object-fit:cover}
+#pack-more img{aspect-ratio:1;object-fit:contain}
+.pack-grid .wide{grid-column:1/-1}
+#pack-more .wide img{aspect-ratio:auto}
+#pack-more summary{width:fit-content;color:var(--lime);cursor:pointer;font-weight:bold;padding:10px 0}
+#pack-view{background:#161615;color:white;border:0;border-radius:16px;padding:12px;width:min(1050px,96vw);max-height:96dvh}
+#pack-view::backdrop{background:#000d}
+#pack-view div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px}
+#pack-view img{width:100%;height:calc(92dvh - 154px);object-fit:contain;touch-action:pan-y pinch-zoom}
+#pack-view button{border:0;background:none;color:var(--lime);font:bold 16px Arial;cursor:pointer;min-height:44px}
+html:has(#pack-view[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.pack-grid img{transition:transform .3s}.pack-grid a:hover img{transform:scale(1.04)}}
