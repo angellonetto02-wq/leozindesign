@@ -60,14 +60,17 @@ form button{justify-self:start;margin:7px 0 0}
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:enter .55s ease-out both}.hero-art{animation:enter .75s ease-out both}@keyframes enter{from{opacity:.3;translate:0 13px}to{opacity:1;translate:0 0}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art{--shift:0px!important}}
 
-#rotulos{scroll-margin-top:24px}
+#rotulos{scroll-margin-top:24px;margin-bottom:44px}
 .pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
 .pack-grid a{overflow:hidden;border-radius:9px;cursor:zoom-in;background:#262623}
 .pack-grid img{width:100%;aspect-ratio:2/3;object-fit:cover}
 #pack-more img{aspect-ratio:1;object-fit:contain}
 .pack-grid .wide{grid-column:1/-1}
 #pack-more .wide img{aspect-ratio:auto}
-#pack-more summary{width:fit-content;color:var(--lime);cursor:pointer;font-weight:bold;padding:10px 0}
+#pack-more summary{width:fit-content;color:var(--ink);background:var(--lime);cursor:pointer;font-weight:bold;padding:11px 20px;border-radius:32px;margin:20px auto}
+#pack-more .pack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rotulos>.pack-grid img{aspect-ratio:2/3}
+@media(max-width:770px){#pack-more .pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#rotulos>.pack-grid img{aspect-ratio:2/3}.pack-grid{gap:6px}}
 #pack-view{background:#161615;color:white;border:0;border-radius:16px;padding:12px;width:min(1050px,96vw);max-height:96dvh}
 #pack-view::backdrop{background:#000d}
 #pack-view div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px}
