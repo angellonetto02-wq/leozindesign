@@ -1,33 +1,55 @@
-const whatsapp = "";
-const form = document.querySelector("#brief");
-const feedback = document.querySelector("#feedback");
-const messageField = document.querySelector("#message");
-if (whatsapp) document.querySelector("#submit").textContent = "Continuar no WhatsApp";
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const fields = new FormData(form);
-  const business = fields.get("business").trim();
-  const city = fields.get("city").trim();
-  const notes = fields.get("notes").trim();
-  if (!business) {
-    feedback.textContent = "Informe o nome do negócio.";
-    form.elements.business.focus();
-    return;
+(() => {
+  const form = document.querySelector('#quote, #brief');
+  if (!form) return;
+  const result = document.querySelector('#quote-result');
+  const preview = document.querySelector('#quote-text');
+  const send = document.querySelector('#send-wa');
+  const feedback = document.querySelector('#quote-status');
+  const copy = document.querySelector('#copy');
+  function updateLink() {
+    const text = preview.value.trim();
+    if (text) send.href = 'https://wa.me/5511989107423?text=' + encodeURIComponent(text);
+    else send.removeAttribute('href');
+    copy.disabled = !text;
+    feedback.textContent = text ? 'Confirme o envio no WhatsApp.' : 'Digite uma mensagem para continuar.';
   }
-  const lines = [
-    "Olá, Leonardo! Quero saber mais sobre o site de R$ 497 da LEOZIN DESIGN.",
-    "Meu negócio é " + business + (city ? " e fica em " + city : "") + ".",
-    notes
-  ];
-  const message = lines.filter(Boolean).join("\n");
-  if (whatsapp) {
-    window.location.href = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message);
-    return;
-  }
-  messageField.hidden = false;
-  messageField.value = message;
-  messageField.focus();
-  messageField.select();
-  feedback.textContent = "Mensagem pronta para copiar e enviar ao Leonardo.";
-});
+  form.addEventListener('input', event => {
+    if (event.target === preview) return updateLink();
+    result.hidden = true;
+    feedback.textContent = '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!result.hidden) { if (send.href) window.location.assign(send.href); return; }
+    const data = new FormData(form);
+    const field = key => String(data.get(key) || '').trim();
+    const studio = form.id === 'quote';
+    if (studio ? !field('client') || !field('details') : !field('business')) {
+      feedback.textContent = studio ? 'Preencha o nome e os detalhes do projeto.' : 'Informe o nome do negócio.';
+      return;
+    }
+    preview.value = (studio ? [
+      'Olá, Leonardo! Gostaria de pedir um orçamento.',
+      'Nome ou marca: ' + field('client'),
+      'Serviço: ' + field('service'),
+      'Projeto: ' + field('details')
+    ] : [
+      'Olá, Leonardo! Quero saber mais sobre o site de R$ 497 da LEOZIN DESIGN.',
+      'Meu negócio é ' + field('business') + (field('city') ? ' e fica em ' + field('city') : '') + '.',
+      field('notes')
+    ]).filter(Boolean).join('\n');
+    result.hidden = false;
+    updateLink();
+    window.location.assign(send.href);
+  });
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(preview.value.trim());
+      feedback.textContent = 'Mensagem copiada.';
+    } catch {
+      preview.focus();
+      preview.select();
+      feedback.textContent = 'Texto selecionado. Use a opção de copiar do dispositivo.';
+    }
+  };
+})();

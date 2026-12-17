@@ -17,35 +17,6 @@ function scheduleParallax() {
 window.addEventListener("scroll", scheduleParallax, {passive:true});
 scheduleParallax();
 
-const form = document.querySelector("#quote");
-const output = document.querySelector("#quote-text");
-const status = document.querySelector("#quote-status");
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const client = data.get("client").trim();
-  const details = data.get("details").trim();
-  if (!client || !details) {
-    status.textContent = "Preencha o nome e os detalhes do projeto.";
-    return;
-  }
-  output.value = ["Olá, Leonardo! Gostaria de pedir um orçamento.", "Nome ou marca: " + client, "Serviço: " + data.get("service"), "Projeto: " + details].join("\n");
-  document.querySelector("#quote-result").hidden = false;
-  status.textContent = "Mensagem pronta para copiar.";
-  output.focus();
-});
-
-document.querySelector("#copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(output.value);
-    status.textContent = "Mensagem copiada.";
-  } catch {
-    output.focus();
-    output.select();
-    status.textContent = "Selecione a opção de copiar no seu dispositivo.";
-  }
-});
-
 {
  const links = [...document.querySelectorAll('.pack-grid a')];
  const viewer = document.querySelector('#pack-view');
